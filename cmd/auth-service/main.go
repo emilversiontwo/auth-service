@@ -1,14 +1,11 @@
 package main
 
 import (
-	"context"
 	"database/sql"
 	"log/slog"
 
 	"github.com/emilversiontwo/auth-service/internal/config"
 	"github.com/emilversiontwo/auth-service/internal/db"
-	"github.com/emilversiontwo/auth-service/internal/model"
-	"github.com/emilversiontwo/auth-service/internal/repository"
 	"github.com/emilversiontwo/auth-service/pkg/logger"
 	"github.com/gin-gonic/gin"
 )
@@ -23,8 +20,6 @@ func main() {
 	}
 
 	slog.Info("Config loaded")
-
-	ctx := context.Background()
 
 	dbCfg := &db.DBConfig{
 		DBHost:     cfg.DBHost,
@@ -47,17 +42,20 @@ func main() {
 	}(dbConn)
 	slog.Info("Database connected")
 
-	userRepo := repository.NewUserRepo(dbConn)
-	avatar := "fsdfasdfasdfsadf"
-	user := model.User{
-		Email:        "example@example.com",
-		PasswordHash: "fsdfsdfasfasdfa23rwef23fsadf2f23",
-		Name:         "example",
-		AvatarURL:    &avatar,
-		IsActive:     true,
-	}
-
-	_, _ = userRepo.Create(ctx, dbConn, &user)
+	//userRepo := repository.NewUserRepo(dbConn)
+	//avatar := "fsdfasdfsdfafasfefsdfeasdfsadf"
+	//user := model.User{
+	//	Email:        "example@examplsdsde.com",
+	//	PasswordHash: "fsdfsdfasfassdfsdfa23rwef23fsadf2f23",
+	//	Name:         "exampsdfsdfsdfle",
+	//	AvatarURL:    &avatar,
+	//	IsActive:     false,
+	//}
+	//
+	//ctx, _ := context.WithTimeout(context.Background(), time.Second)
+	//
+	//err = userRepo.Delete(ctx, dbConn, "7b20eebe-b284-43a4-9e1c-be103a115241")
+	//slog.Info("Err", err)
 
 	router := gin.Default()
 	router.GET("/ping", func(c *gin.Context) {

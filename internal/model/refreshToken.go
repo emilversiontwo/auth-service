@@ -3,7 +3,7 @@ package model
 import "time"
 
 type RefreshToken struct {
-	TokenHash string    `db:"token_hash"` // хранить хэш токена предпочтительнее
+	TokenHash string    `db:"token_hash"`
 	UserID    string    `db:"user_id"`
 	ExpiresAt time.Time `db:"expires_at"`
 	Revoked   bool      `db:"revoked"`
