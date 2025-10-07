@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - network-auth-service
+
+  migrate:
+    image: migrate/migrate
+    depends_on: [ db ]
+    command: -path=/migrations -database ${DATABASE_URL} up
+    volumes:
+      - ./migrations:/migrations
+    networks:
+      - network-auth-service
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - "./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml"
+      - "./docker/prometheus/rules.yml:/etc/prometheus/rules.yml"
+    networks:
+      - network-auth-service
+    ports:
+      - 9090:9090
+
+  node-exporter:
+    image: prom/node-exporter
+    networks:
+      - network-auth-service
+    ports:
+      - 9100:9100
+
+  alert-manager:
+    image: prom/alertmanager
+    volumes:
+      - "./docker/alert-manager/alertmanager.yml:/alertmanager/alertmanager.yml"
+    networks:
+      - network-auth-service
+    ports:
+      - 9093:9093
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+    networks:
+      - network-auth-service
+
+networks:
+  network-auth-service:
+    driver: bridge
+
+volumes:
+  postgres-data:
