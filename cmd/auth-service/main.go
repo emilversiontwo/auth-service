@@ -45,7 +45,7 @@ func main() {
 	//userRepo := repository.NewUserRepo(dbConn)
 	//avatar := "fsdfasdfsdfafasfefsdfeasdfsadf"
 	//user := model.User{
-	//	Email:        "example@examplsdsde.com",
+	//	Email:        "exampjjjjle@examplsdsde.com",
 	//	PasswordHash: "fsdfsdfasfassdfsdfa23rwef23fsadf2f23",
 	//	Name:         "exampsdfsdfsdfle",
 	//	AvatarURL:    &avatar,
@@ -54,7 +54,22 @@ func main() {
 	//
 	//ctx, _ := context.WithTimeout(context.Background(), time.Second)
 	//
-	//err = userRepo.Delete(ctx, dbConn, "7b20eebe-b284-43a4-9e1c-be103a115241")
+	//userId, err := userRepo.Create(ctx, dbConn, &user)
+	//slog.Info("Err", err)
+	//slog.Info("ID", userId)
+	//
+	//tokenRepo := repository.NewTokenRepository(dbConn)
+	//token := model.RefreshToken{
+	//	TokenHash: "fdsfsdfsdfsdfdsfsdf",
+	//	UserID:    userId,
+	//	ExpiresAt: time.Time{},
+	//	Revoked:   false,
+	//	CreatedAt: time.Time{},
+	//}
+	//
+	//ctx, _ = context.WithTimeout(context.Background(), time.Second)
+	//
+	//err = tokenRepo.SaveRefreshToken(ctx, &token)
 	//slog.Info("Err", err)
 
 	router := gin.Default()

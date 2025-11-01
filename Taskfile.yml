@@ -2,13 +2,13 @@
 
 version: '3'
 
+dotenv: ['.env']
+
 vars:
   DOCKER_COMPOSE: "docker-compose.yaml"
-
-dotenv: ['.env']
 
 tasks:
   up:
     silent: true
     cmds:
-      - DATABASE_URL="postgres://$DB_USER:$DB_PASSWORD@db:$DB_PORT/$DB_NAME?sslmode=disable" docker compose --file {{.DOCKER_COMPOSE}} up -d --force-recreate
+      - docker compose --file {{.DOCKER_COMPOSE}} up -d --force-recreate --remove-orphans
